@@ -1,0 +1,1 @@
+★ Día 1 (10/12/2026): He abierto el repositorio de GitHub y he añadido el README.md, Juego.html y Diseño.css
