@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa los Regalos | Interciclo</title>
+    <link rel="stylesheet" href="css/Diseño.css">
+</head>
+<body>
+    <!-- Escenario del fondo -->
+     <div class="escenario del fondo navideño">
+        <div class="estrellasCielo"></div>
+        <div class="luna"></div>
+        <div class="montaña montaña-izq"></div>
+        <div class="montaña montaña-der"></div>
+        <div class="pradoFondo"></div>
+        <div class="abetos">
+            <span class="abeto a1"></span>
+            <span class="abeto a2"></span>
+            <span class="abeto a3"></span>
+            <span class="abeto a4"></span>
+            <span class="abeto a5"></span>
+        </div>
+        <div class="pradoFrente"></div>
+        <div class="nieve"></div>
+     </div>
+
+    <!-- Contenedor del juego -->
+    <main class="contenedorPrincipal">
+
+        <!-- Encabezado del juego -->
+        <header class="cabecera">
+            <div class="tituloConGorro">
+                <img src="images/gorroNavideño.png" alt="Gorro Navideño" class="gorro">
+                <h1>Atrapa los Regalos</h1>
+            </div>
+
+            <!-- Marcadores del juego -->
+            <div class="marcadores">
+                <span class="badge">Nivel: <strong id="nivel">1</strong></span>
+                <span class="badge">Puntos: <strong id="puntos">0</strong> / <strong id="meta">200</strong></span>
+                <span class="badge">Tiempo: <strong id="tiempo">24</strong>s</span>
+            </div>
+        </header>
+
+        <!-- Tablero del juego -->
+        <section id="tablero" class="tablero">
+            <div id="pantallaInicio" class="overlay"></div>
+        </section>
+    </main>
+        
+</body>
+</html>
