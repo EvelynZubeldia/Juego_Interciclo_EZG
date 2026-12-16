@@ -51,3 +51,71 @@ function actualizarPantalla() {
     tiempoEl.textContent = tiempo;
     badgePuntos.classList.toggle('meta-cumplida', puntos >= actual.meta);
 }
+
+
+//Esto es para limpiar intervalos, temporizadores y objetos del tablero cuando se termina la partida
+function limpiarTodo() {
+    clearInterval(timerSegundos);
+    clearTimeout(timerObjetos);
+    tablero.querySelectorAll('.objeto-cayendo,  .testo-flotante').forEach(nodo => nodo.remove());
+}
+
+
+//Esto es lo que al pulsar el objeto se muestre flotando la puntuación obtenida (+10, +25 o -15) 
+// y se actualice el marcador de puntos
+function mostrarCambioPuntos(x, y, cambio) {
+    const aviso = document.createElement('span');
+    aviso.className = `texto-flotante ${cambio >= 0 ? 'positivo' : 'negativo'}`;
+    aviso.textContent = `${cambio >= 0 ? '+' : ''}${cambio}`;
+    aviso.style.left = `${x}px`;
+    aviso.style.top = `${y}px`;
+    tablero.appendChild(aviso);
+    setTimeout(() => aviso.remove(), 650);
+}
+
+
+//Seleccionar un objeto teniendo en cuenta las estrellas del nivel
+function elegirObjeto(cfg) {
+    const lista = [...objetos, ...estrellas];
+    for (let i = 0; i < cfg.extraEstrellas; i++) {
+        lista.push(estrellas[i % estrellas.length]);
+    }
+    return lista[Math.floor(Math.random() * lista.length)];
+}
+
+
+//Con esto vamos a crear un objeto cayendo y gestiona la pulsación
+function generarObjeto() {
+    if (!partidaActiva) return;
+
+    const cfg = niveles[indiceNivel];
+    const item = elegirObjeto(cfg);
+
+    const caja = document.createElement('div');
+    caja.className = 'objeto-cayendo';
+
+    const imagen = document.createElement('img');
+    imagen.src = item.src;
+    imagen.alt = item.alt;
+    caja.appendChild(imagen);
+
+    const anchoMax = Math.max(0, tablero.clientWidth - 92);
+    const duracion = cfg.duracion + Math.random() * 0.25;
+
+    caja.style.left = `${Math.random() * anchoMax}px`;
+    caja.style.setProperty('--alto-tablero', `${tablero.clientHeight}px`);
+    caja.style.setProperty('--duracion-caida', `${duracion}s`);
+
+    let tipoActual = item.tipo;
+    let valorActual = item.puntos;
+    let yaTocada = false;
+
+    let avisoTimer = null;
+    let mutarTimer = null;
+
+    if (item.tipo === 'estrella' && Math.random() < cfg.probTrampa) {
+        const tiempoMutacion = duracion * 1000 * 0.5;
+        avisoTimer = setTimeout(() => {
+            
+    }
+}
