@@ -116,6 +116,112 @@ function generarObjeto() {
     if (item.tipo === 'estrella' && Math.random() < cfg.probTrampa) {
         const tiempoMutacion = duracion * 1000 * 0.5;
         avisoTimer = setTimeout(() => {
-            
+            if (!yaTocada && partidaActiva && tipoActual === 'estrella') {
+                caja.classList.add('aviso-mutacion');
+            }
+        }, Math.max(50, tiempoMutacion - 180));
+
+        mutarTimer = setTimeout(() => {
+            if (!yaTocada && partidaActiva && tipoActual === 'estrella') {
+                tipoActual = 'carbon';
+                valorActual = -15;
+                imagen.src = 'images/carbon.png';
+                imagen.alt = 'Carbón';
+                caja.classList.remove('aviso-mutacion');
+                caja.classList.add('mutado');
+            }
+        }, tiempoMutacion);
+    }
+
+    caja.addEventListener('pointerdown', (evento) => {
+        evento.stopPropagation();
+        if (yaTocada || !partidaActiva) return;
+        yaTocada = true;
+
+        clearTimeout(avisoTimer);
+        clearTimeout(mutarTimer);
+
+        const rectObj = caja.getBoundingClientRect();
+        const rectTab = tablero.getBoundingClientRect();
+        const posY = rectObj.top - rectTab.top;
+
+        caja.style.animation = 'none';
+        caja.style.transform = `translateY(${posY}px)`;
+
+        const puntosAnteriores = puntos;
+        puntos = Math.max(0, puntos + valorActual);
+        actualizarPantalla();
+
+        const xLocal = (evento.clientX || rectObj.left + 46) - rectTab.left;
+        const yLocal = (evento.clientY || rectObj.top + 46) - rectTab.top;
+        mostrarCambioPuntos(xLocal, yLocal, puntos - puntosAnteriores || valorActual);
+
+        if (tipoActual === 'carbon') {
+            caja.classList.add('explotando');
+            tablero.classList.remove('sacudir');
+            void tablero.offsetWidth;
+            tablero.classList.add('sacudir');
+            setTimeout(() => caja.remove(), 400);
+        } else {
+            caja.classList.add('atrapado');
+            setTimeout(() => caja.remove(), 140);
+        }
+    });
+
+    caja.addEventListener('animationend', () => {
+        clearTimeout(avisoTimer);
+        clearTimeout(mutarTimer);
+        if (!yaTocada) caja.remove();
+    });
+
+    tablero.appendChild(caja);
+}
+
+//Lo que hace que comience el nivel con su cronómetro
+function finalizarNivel() {
+    partidaActiva = false;
+    limpiarTodo();
+
+    const cfg = niveles[indiceNivel];
+    const superado = puntos >= cfg.meta;
+
+    if (superado && indiceNivel < niveles.length - 1) {
+        pantallaInicio.innerHTML = `
+            <img src="images/premio.png" alt="Premio" class="premio-final">
+            <h2>¡Nivel ${cfg.nivel} superado!</h2>
+            <p>Conseguiste <strong>${puntos} puntos</strong> (meta: ${cfg.meta}).</p>
+            <button id="btnSiguiente" class="btn-siguiente-nivel">Siguiente Nivel →</button>
+        `;
+        pantallaInicio.style.display = 'flex';
+        document.getElementById('btnSiguiente').addEventListener('click', () => {
+            empezarNivel(indiceNivel + 1, puntos);
+        });
+    } else if (superado && indiceNivel === niveles.length - 1) {
+        pantallaInicio.innerHTML = `
+            <img src="images/premio.png" alt="Victoria" class="premio-final">
+            <h2>¡Has completado los 5 niveles!</h2>
+            <p>Puntuación final: <strong>${puntos} puntos</strong></p>
+            <button id="btnVolver" class="btnImagen" aria-label="Volver a jugar">
+                <img src="images/botonVolverAJugar.png" alt="Volver a jugar">
+            </button>
+        `;
+        pantallaInicio.style.display = 'flex';
+        document.getElementById('btnVolver').addEventListener('click', () => {
+            empezarNivel(0, 0);
+        });
+    } else {
+        pantallaInicio.innerHTML = `
+            <img src="images/papaNoel.png" alt="Papá Noel" class="santaInicio">
+            <h2>¡Tiempo agotado en el Nivel ${cfg.nivel}!</h2>
+            <p>Tenías <strong>${puntos} puntos</strong> y necesitabas <strong>${cfg.meta}</strong>.</p>
+            <button id="btnReintentar" class="btn-siguiente-nivel">Reintentar Nivel ${cfg.nivel}</button>
+        `;
+        pantallaInicio.style.display = 'flex';
+        document.getElementById('btnReintentar').addEventListener('click', () => {
+            const base = indiceNivel === 0 ? 0 : niveles[indiceNivel - 1].meta;
+            empezarNivel(indiceNivel, base);
+        });
     }
 }
+
+btnIniciar.addEventListener('click', () => empezarNivel(0, 0));
