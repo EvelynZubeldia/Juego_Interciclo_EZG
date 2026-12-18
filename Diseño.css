@@ -8,5 +8,49 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #071326 0%, #122b4d 55%, #1f4b7a 100%);
+    color: #ecf0f1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;   
+}
+
+/*Fondo del juego*/
+.escenario{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.estrellasCielo {
+    position: absolute;
+    inset: 0 0 45% 0;
+    background-image:
+        radial-gradient(2px 2px     at 10% 15%, #fff 80%,       transparent),
+        radial-gradient(2.5px 2.5px at 25% 32%, #fff8c9 80%,    transparent),
+        radial-gradient(1.5px 1.5px at 42% 12%, #fff 80%,       transparent),
+        radial-gradient(1.5px 1.5px at 88% 35%, #fff 80%,       transparent),
+        radial-gradient(2.5px 2.5px at 73% 18%, #fff8c9 80%,    transparent),
+        radial-gradient(1.5px 1.5px at 88% 35%, #fff 80%,       transparent);
+    background-size: 420px 460px;
+    animation: titilarEstrellas 3.5 ease-in-out infinite alternate;
+}
+
+.luna {
+    position: absolute;
+    top: 6%;
+    right: 9%;
+    width: 55vw;
+    height: 36vh;
+    background: linear-gradient(180deg, #dce9f5 0%, #8fb1d1 42%, #395b7d 100%);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    opacity: 0.55;
+}
+
+.montaña {
     
 }
