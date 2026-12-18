@@ -52,5 +52,81 @@ body {
 }
 
 .montaña {
-    
+    position: absolute;
+    bottom: -6vh;
+    left: -10vh;
+    width: 36vw;
+    background: radial-gradient(ellipse at 50% 0%, #e8f3fc 0%, #bfd6ea 65%, #95b5d4 100%);
+    border-radius: 50% 50% 0 0;
+}
+
+.montaña-izq { left: -8vw };
+.montaña-der { right: -10vw; height: 42vh; }
+
+.pradoFondo {
+    position: absolute;
+    bottom: -6vh;
+    left: -10vw;
+    width: 120vw;
+    height: 29vh;
+    background: radial-gradient(ellipse at 50% 0%, #e8f3fc 0%, #bfd6ea 65%, #95b5d4 100%);
+    border-radius: 50% 50% 0 0;
+}
+
+.pradoFrente {
+    position: absolute;
+    bottom: -8vh;
+    left: -12vw;
+    width: 124vw;
+    height: 21vh;
+    background: radial-gradient(ellipse at 45% 0%, #ffffff 0%, #e3eff9 58%, #bdd4e8 100%);
+    border-radius: 55% 45% 0 0;
+}
+
+.abetos {
+    position: absolute;
+    inset: 0;
+}
+
+.abeto {
+    position: absolute;
+    bottom: 13vh;
+    width: 54px;
+    height: 76px;
+    background: linear-gradient(180deg, #1f6f43 0%, #11472a 100%);
+    clip-path: polygon(
+        50% 0%,     18% 35%,    34% 35%,
+        10% 68%,    28% 68%,    0% 100%,
+        100% 100%,  72% 68%,    90% 68%,
+        66% 35%,    82% 35%
+    );
+}
+
+.abeto::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22%;
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.abeto.a1 { left: 5%;    transform: scale(1.15);    bottom: 11vh; }
+.abeto.a2 { left: 12%;   transform: scale(0.8);     bottom: 16vh; }
+.abeto.a3 { right: 6%;   transform: scale(1.2);     bottom: 10vh; }
+.abeto.a4 { right: 14%;  transform: scale(0.85);    bottom: 16vh; }
+.abeto.a5 { left: 26%;   transform: scale(0.65);    bottom: 18vh;   opacity: 0.85; }
+
+.nieve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(4px 4px at  20% 30%, white 55%, transparent),
+        radial-gradient(6px 6px at  70% 60%, white 55%, transparent),
+        radial-gradient(3px 3px at  40% 80%, white 55%, transparent),
+        radial-gradient(5px 5px at  85% 20%, white 55%, transparent);
+    background-size: 320px 320pk;
+    animation: nevar 7s linear infinite;
 }
