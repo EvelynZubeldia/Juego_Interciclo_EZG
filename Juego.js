@@ -6,7 +6,7 @@ const metaEl = document.getElementById("meta");
 const tiempoEl = document.getElementById("tiempo");
 const pantallaInicio = document.getElementById("pantallaInicio");
 const btnIniciar = document.getElementById("btnIniciar");
-const badgePuntos = document.getElementById("badge");
+const badgePuntos = puntosEl.closest(".badge");
 
 
 //Aquí está la dificultad de los cinco niveles
@@ -15,7 +15,7 @@ const niveles = [
     { nivel: 2, meta: 420,  tiempo: 23, intervalo: 540, duracion: 2.20, probTrampa: 0.35,   extraEstrellas: 1 },
     { nivel: 3, meta: 700,  tiempo: 22, intervalo: 440, duracion: 1.90, probTrampa: 0.50,   extraEstrellas: 2 },
     { nivel: 4, meta: 1050, tiempo: 21, intervalo: 360, duracion: 1.60, probTrampa: 0.68,   extraEstrellas: 3 },
-    { nivel: 5, meta: 1450, tiempo: 20, intervalo: 290, duracion: 1.35, probTrampa: 0.85,   extraEstrellas: 4 },
+    { nivel: 5, meta: 1450, tiempo: 20, intervalo: 290, duracion: 1.35, probTrampa: 0.85,   extraEstrellas: 4 }
 ];
 
 
@@ -34,12 +34,12 @@ const objetos = [
     { src: 'images/regalo 2.png',   alt: 'Regalo verde',    puntos: 10,     tipo: 'regalo' },
     { src: 'images/regalo 3.png',   alt: 'Regalo azul',     puntos: 10,     tipo: 'regalo' },
     { src: 'images/regalo 4.png',   alt: 'Regalo a rayas',  puntos: 10,     tipo: 'regalo' },
-    { src: 'images/carbon.png',     alt: 'Carbón',          puntos: -15,    tipo: 'carbón' }
+    { src: 'images/carbon.png',     alt: 'Carbón',          puntos: -15,    tipo: 'carbon' }
 ];
 
 const estrellas = [
-    { src: 'images/estrella1.png', alt: 'Estrell1a', puntos: 25, tipo: 'estrella' },
-    { src: 'images/estrella2.png', alt: 'Estrella2', puntos: 25, tipo: 'estrella' }
+    { src: 'images/estrella 1.png', alt: 'Estrella1', puntos: 25, tipo: 'estrella' },
+    { src: 'images/estrella 2.png', alt: 'Estrella2', puntos: 25, tipo: 'estrella' }
 ];
 
 //Para actualizar nivel, puntos, meta y tiempo en pantalla
@@ -57,7 +57,7 @@ function actualizarPantalla() {
 function limpiarTodo() {
     clearInterval(timerSegundos);
     clearTimeout(timerObjetos);
-    tablero.querySelectorAll('.objeto-cayendo,  .testo-flotante').forEach(nodo => nodo.remove());
+    tablero.querySelectorAll('.objeto-cayendo,  .texto-flotante').forEach(nodo => nodo.remove());
 }
 
 
@@ -177,7 +177,42 @@ function generarObjeto() {
     tablero.appendChild(caja);
 }
 
+//Programa la aparición periódica de objetos
+function programarGeneracion() {
+    if (!partidaActiva) return;
+    const cfg = niveles[indiceNivel];
+    timerObjetos = setTimeout(() => {
+        if (!partidaActiva) return;
+        generarObjeto();
+        programarGeneracion();
+    }, cfg.intervalo);
+}
+
 //Lo que hace que comience el nivel con su cronómetro
+function empezarNivel(idx, puntosInicio = 0) {
+    indiceNivel = idx;
+    const cfg = niveles[indiceNivel];
+    puntos = puntosInicio;
+    tiempo = cfg.tiempo;
+    partidaActiva = true;
+
+    limpiarTodo();
+    actualizarPantalla();
+    pantallaInicio.style.display = 'none';
+
+    timerSegundos = setInterval(() => {
+        if (!partidaActiva) return;
+        tiempo--;
+        tiempoEl.textContent = tiempo;
+        if (tiempo <= 0) {
+            finalizarNivel();
+        }
+    }, 1000);
+
+    generarObjeto();
+    programarGeneracion();
+}
+
 function finalizarNivel() {
     partidaActiva = false;
     limpiarTodo();
